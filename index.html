@@ -7,129 +7,309 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: #0f0f14;
-            color: #e0e0e8;
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #FDF8F0;
+            color: #2a2a2a;
             line-height: 1.6;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
         }
+        .hero {
+            width: 100%;
+            background: linear-gradient(135deg, #ED9528 0%, #e07c1a 50%, #8B4513 100%);
+            padding: 100px 24px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 40%, rgba(255,215,0,0.15) 0%, transparent 60%),
+                        radial-gradient(circle at 70% 60%, rgba(253,248,240,0.1) 0%, transparent 40%);
+            pointer-events: none;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        .hero-logo {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #FFF;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            margin-bottom: 16px;
+        }
+        .hero-tagline {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.9);
+            font-weight: 400;
+            max-width: 500px;
+            margin: 0 auto 48px;
+        }
+        .caravan-silhouette {
+            width: 280px;
+            height: 120px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .caravan-silhouette svg {
+            width: 100%;
+            height: 100%;
+        }
         .container {
             max-width: 720px;
-            padding: 80px 24px;
+            padding: 64px 24px;
             text-align: center;
-        }
-        .logo {
-            font-size: 2.4rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            background: linear-gradient(135deg, #f59e0b, #f97316);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 12px;
-        }
-        .tagline {
-            font-size: 1.1rem;
-            color: #888;
-            margin-bottom: 48px;
         }
         .divider {
             width: 60px;
             height: 3px;
-            background: linear-gradient(90deg, #f59e0b, #f97316);
+            background: linear-gradient(90deg, #ED9528, #5B8C5A);
             margin: 0 auto 48px;
             border-radius: 2px;
         }
         h2 {
             font-size: 1.5rem;
-            font-weight: 600;
-            margin-bottom: 20px;
-            color: #f0f0f8;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #2a2a2a;
+        }
+        .section-subtitle {
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 40px;
         }
         .game-card {
-            background: #1a1a24;
+            background: #FFF;
             border-radius: 16px;
-            padding: 32px;
+            padding: 36px;
             margin: 32px 0;
-            border: 1px solid #2a2a38;
+            border: 1px solid #e8e0d4;
             text-align: left;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.04);
         }
         .game-card h3 {
-            font-size: 1.3rem;
-            color: #f59e0b;
-            margin-bottom: 8px;
+            font-size: 1.4rem;
+            color: #ED9528;
+            margin-bottom: 6px;
         }
         .game-card .subtitle {
-            color: #aaa;
+            color: #888;
             font-size: 0.9rem;
             margin-bottom: 16px;
         }
         .game-card p {
-            color: #bbb;
+            color: #555;
             font-size: 0.95rem;
-            margin-bottom: 12px;
+            margin-bottom: 16px;
+            line-height: 1.7;
         }
         .badge {
             display: inline-block;
-            background: #2a2a38;
-            color: #aaa;
-            padding: 4px 12px;
+            background: #FDF8F0;
+            color: #5B8C5A;
+            padding: 4px 14px;
             border-radius: 20px;
             font-size: 0.8rem;
+            font-weight: 600;
             margin: 4px 4px 4px 0;
+            border: 1px solid #d4e0c8;
         }
         .coming-soon {
             display: inline-block;
-            background: linear-gradient(135deg, #f59e0b, #f97316);
-            color: #000;
-            font-weight: 600;
-            padding: 8px 20px;
+            background: linear-gradient(135deg, #ED9528, #e07c1a);
+            color: #FFF;
+            font-weight: 700;
+            padding: 10px 24px;
             border-radius: 24px;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             margin-top: 16px;
+            letter-spacing: 0.02em;
+        }
+        .cta-section {
+            background: #f5ede0;
+            border-radius: 16px;
+            padding: 40px;
+            margin: 48px 0;
+            text-align: center;
+        }
+        .cta-section h3 {
+            font-size: 1.3rem;
+            color: #2a2a2a;
+            margin-bottom: 8px;
+        }
+        .cta-section p {
+            color: #666;
+            margin-bottom: 24px;
+        }
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #ED9528, #e07c1a);
+            color: #FFF;
+            font-weight: 700;
+            padding: 14px 36px;
+            border-radius: 28px;
+            font-size: 1rem;
+            text-decoration: none;
+            letter-spacing: 0.02em;
+            box-shadow: 0 4px 12px rgba(237,149,40,0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(237,149,40,0.4);
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin: 40px 0;
+            text-align: center;
+        }
+        .feature {
+            padding: 24px 16px;
+        }
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+        .feature h4 {
+            font-size: 1rem;
+            color: #ED9528;
+            margin-bottom: 6px;
+        }
+        .feature p {
+            font-size: 0.85rem;
+            color: #666;
         }
         .footer {
-            margin-top: 64px;
-            color: #666;
+            width: 100%;
+            background: #2a2a2a;
+            color: #888;
             font-size: 0.85rem;
-            padding-bottom: 40px;
+            padding: 40px 24px;
+            text-align: center;
+            margin-top: 48px;
         }
         .footer a {
-            color: #f59e0b;
+            color: #ED9528;
             text-decoration: none;
         }
         .footer a:hover {
             text-decoration: underline;
         }
+        .footer-links {
+            margin-top: 16px;
+        }
+        .footer-links a {
+            margin: 0 12px;
+            color: #5B8C5A;
+        }
+
+        @media (max-width: 600px) {
+            .hero-logo { font-size: 2rem; }
+            .features { grid-template-columns: 1fr; }
+            .hero { padding: 60px 20px 50px; }
+            .container { padding: 40px 20px; }
+            .game-card { padding: 24px; }
+        }
     </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <div class="logo">ForgnFrontier Games</div>
-        <div class="tagline">Crafting cozy worlds, one caravan at a time</div>
-        <div class="divider"></div>
+    <div class="hero">
+        <div class="hero-content">
+            <div class="hero-logo">ForgnFrontier Games</div>
+            <div class="hero-tagline">Crafting cozy worlds, one caravan at a time</div>
+            <div class="caravan-silhouette">
+                <svg viewBox="0 0 280 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Ground -->
+                    <ellipse cx="140" cy="115" rx="160" ry="8" fill="rgba(0,0,0,0.15)" />
+                    <!-- Sun -->
+                    <circle cx="220" cy="25" r="22" fill="#FFD700" opacity="0.8" />
+                    <!-- Wagon body -->
+                    <rect x="90" y="45" width="100" height="45" rx="6" fill="#FFF" opacity="0.9" />
+                    <!-- Wagon canopy -->
+                    <path d="M90 45 Q140 25 190 45" fill="#FFF" opacity="0.7" />
+                    <!-- Wheels -->
+                    <circle cx="110" cy="95" r="14" fill="none" stroke="#FFF" stroke-width="3" opacity="0.8" />
+                    <circle cx="170" cy="95" r="14" fill="none" stroke="#FFF" stroke-width="3" opacity="0.8" />
+                    <!-- Camels -->
+                    <path d="M30 70 Q35 45 55 50 Q65 40 80 50 Q85 55 82 70 L78 90 L68 90 L65 70
+                             M60 72 L60 80 M68 72 L68 80"
+                          fill="rgba(255,255,255,0.7)" />
+                    <path d="M10 72 Q15 50 30 55 Q38 47 48 55 Q52 58 50 72 L46 90 L38 90 L35 72"
+                          fill="rgba(255,255,255,0.5)" />
+                </svg>
+            </div>
+        </div>
+    </div>
 
+    <div class="container">
         <h2>Our Games</h2>
+        <div class="divider"></div>
 
         <div class="game-card">
             <h3>Forge &amp; Frontier: Caravan Craft</h3>
-            <div class="subtitle">Coming soon to Android &amp; iOS</div>
+            <div class="subtitle">Coming to Android &amp; iOS</div>
             <p>A warm, low-stakes crafting adventure. Build your traveling caravan, gather resources, forge gear, and explore a charming frontier landscape. No combat. No pressure. Just the satisfying rhythm of gather, craft, build, and explore.</p>
             <div>
                 <span class="badge">Crafting</span>
                 <span class="badge">Adventure</span>
                 <span class="badge">Relaxation</span>
                 <span class="badge">RPG</span>
+                <span class="badge">Cozy</span>
+                <span class="badge">Collection</span>
             </div>
             <br>
             <div class="coming-soon">Alpha Release — Coming Soon</div>
         </div>
 
-        <div class="footer">
-            <p>&copy; 2026 ForgnFrontier Games. All rights reserved.</p>
-            <p style="margin-top:8px;">Built with &hearts; by DogeKing USA</p>
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🧺</div>
+                <h4>Gather</h4>
+                <p>Swipe &amp; match tiles to collect resources. 60 seconds of pure satisfaction.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🔨</div>
+                <h4>Craft</h4>
+                <p>50+ recipes across 5 tiers. Build tools, gear, and decorations.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🐾</div>
+                <h4>Explore</h4>
+                <p>Send companions on expeditions. Discover treasures while you're away.</p>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h3>Stay in the Loop</h3>
+            <p>Alpha testing coming soon. Be the first to know when the caravan rolls out.</p>
+            <a href="mailto:dogeking.us@gmail.com?subject=Alpha%20Interest%20-%20ForgnFrontier%20Games" class="cta-button">📬 Notify Me</a>
+        </div>
+
+        <div style="margin: 40px 0; text-align: center; color: #888; font-size: 0.85rem;">
+            <p style="margin-bottom: 8px; font-weight: 600; color: #5B8C5A;">Warm palette • Cozy vibes • No pressure</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2026 ForgnFrontier Games. All rights reserved.</p>
+        <p style="margin-top: 8px;">Forgd by DogeKing USA</p>
+        <div class="footer-links">
+            <a href="https://github.com/dogekingus-usa">GitHub</a>
+            <a href="mailto:dogeking.us@gmail.com">Contact</a>
         </div>
     </div>
 </body>
